@@ -4,7 +4,7 @@
 * **Alumno:** Agustín Vicario
 * **Repositorio GitHub:** https://github.com/vicarioagustin/tp1-millenium-ecommerce
 * **Sitio Publicado (GitHub Pages):** https://vicarioagustin.github.io/tp1-millenium-ecommerce/
-* **Video Explicativo (Recorrido y Reflexión):** 
+* **Video Explicativo (Recorrido y Reflexión):** https://drive.google.com/file/d/1X0E9qUugkF_dcz6Xcmb7McR9-pdj6vFs/view?usp=drive_link
 
 ---
 
