@@ -1,27 +1,38 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const loginForm = document.querySelector('form');
+    const form = document.querySelector('form');
+    const ruta = window.location.pathname;
 
-    if (loginForm && window.location.pathname.includes('login.html')) {
-        loginForm.addEventListener('submit', (event) => {
-            event.preventDefault(); 
+    if (form && ruta.includes('login.html')) {
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
             
-           
-            alert('¡Inicio de sesión exitoso! Redirigiendo a la tienda...');
-        
+            // Capturar correo del usuario ingresado
+            const emailInput = form.querySelector('input[type="email"]');
+            const emailUsuario = emailInput ? emailInput.value : 'usuario@millenium.com';
+
+            // Guardar datos de sesión en sessionStorage
+            const datosUsuario = {
+                email: emailUsuario,
+                nombre: emailUsuario.split('@')[0], // Toma la parte antes del @ como nombre
+                logueado: true
+            };
+            sessionStorage.setItem('usuarioMillenium', JSON.stringify(datosUsuario));
+
             window.location.href = '../index.html';
+        });
+    } else if (form && ruta.includes('registro.html')) {
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            alert('¡Cuenta creada con éxito! Ahora podés iniciar sesión.');
+            window.location.href = './login.html';
         });
     }
 });
 
-
 function logout() {
-    alert('Has cerrado sesión correctamente.');
- 
-    const esRaiz = !window.location.pathname.includes('/pages/');
+    // Limpiar sesión al salir
+    sessionStorage.removeItem('usuarioMillenium');
     
-    if (esRaiz) {
-        window.location.href = './pages/login.html';
-    } else {
-        window.location.href = './login.html';
-    }
+    const esRaiz = !window.location.pathname.includes('/pages/');
+    window.location.href = esRaiz ? './pages/login.html' : './login.html';
 }
