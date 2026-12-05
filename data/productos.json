@@ -127,4 +127,36 @@
     "precio": 80000,
     "imagen": "auriculares-jbl-tune.webp"
   }
+  ,{
+    "id": 401,
+    "categoria": "informatica",
+    "titulo": "Notebook Lenovo IdeaPad 15.6\" Core i5",
+    "descripcion": "Procesador Intel Core i5, 16GB RAM, SSD 512GB y pantalla Full HD antirreflejo.",
+    "precio": 950000,
+    "imagen": "notebook-lenovo.webp"
+  },
+  {
+    "id": 402,
+    "categoria": "informatica",
+    "titulo": "Monitor LG 24\" Full HD IPS 75Hz",
+    "descripcion": "Panel IPS con colores precisos, modo lectura y conexión HDMI/VGA.",
+    "precio": 260000,
+    "imagen": "monitor-lg-24.webp"
+  },
+  {
+    "id": 403,
+    "categoria": "informatica",
+    "titulo": "Impresora Multifunción Epson EcoTank L3250",
+    "descripcion": "Sistema continuo de tinta original, impresión Wi-Fi y escáner integrado.",
+    "precio": 380000,
+    "imagen": "impresora-epson.webp"
+  },
+  {
+    "id": 404,
+    "categoria": "informatica",
+    "titulo": "Router Wi-Fi 6 Dual Band TP-Link AX1800",
+    "descripcion": "Velocidad ultrarrápida, 4 antenas de alta ganancia y cobertura amplia.",
+    "precio": 115000,
+    "imagen": "router-tplink.webp"
+  }
 ]

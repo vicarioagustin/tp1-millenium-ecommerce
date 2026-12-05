@@ -30,8 +30,8 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function logout() {
-    // Limpiar sesión al salir
     sessionStorage.removeItem('usuarioMillenium');
+    sessionStorage.removeItem('carritoMillenium');
     
     const esRaiz = !window.location.pathname.includes('/pages/');
     window.location.href = esRaiz ? './pages/login.html' : './login.html';

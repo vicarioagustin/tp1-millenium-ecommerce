@@ -1,15 +1,24 @@
 function renderizarCarrito() {
+    // Protección de vista: si no está logueado, volver al login
+    const usuarioGuardado = JSON.parse(sessionStorage.getItem('usuarioMillenium'));
+    if (!usuarioGuardado || !usuarioGuardado.logueado) {
+        window.location.href = './login.html';
+        return;
+    }
+
     const contenedor = document.getElementById('carrito-contenedor');
     if (!contenedor) return;
 
-    const carrito = JSON.parse(localStorage.getItem('carritoMillenium')) || [];
+    const carrito = JSON.parse(sessionStorage.getItem('carritoMillenium')) || [];
 
     if (carrito.length === 0) {
         contenedor.innerHTML = `
-            <div style="background: white; padding: 40px; border-radius: 8px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.08);">
+            <div class="card p-5 text-center shadow-sm">
                 <h3>Tu carrito está vacío 🛒</h3>
-                <p style="margin: 15px 0;">Explorá nuestras categorías y agregá productos para comenzar tu compra.</p>
-                <a href="../index.html" class="btn-agregar" style="display: inline-block; width: auto; padding: 10px 24px; text-decoration: none;">Ir a la tienda</a>
+                <p class="my-3 text-muted">Explorá nuestras 5 categorías y agregá productos para comenzar tu compra.</p>
+                <div>
+                    <a href="../index.html" class="btn btn-success px-4">Ir a la tienda</a>
+                </div>
             </div>
         `;
         return;
@@ -22,19 +31,21 @@ function renderizarCarrito() {
         totalGeneral += subtotal;
 
         return `
-            <div style="display: flex; align-items: center; justify-content: space-between; background: white; padding: 15px 20px; margin-bottom: 12px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.06); gap: 15px; flex-wrap: wrap;">
-                <img src="../img/productos/${item.imagen}" alt="${item.titulo}" style="width: 70px; height: 70px; object-fit: contain;">
-                
-                <div style="flex: 1; min-width: 200px;">
-                    <h4 style="margin-bottom: 4px; color: var(--color-principal);">${item.titulo}</h4>
-                    <p style="font-size: 0.9rem; color: #666;">Precio unitario: $${item.precio.toLocaleString('es-AR')} | Cantidad: <strong>${item.cantidad}</strong></p>
-                </div>
+            <div class="card mb-3 shadow-sm p-3">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                    <img src="../img/productos/${item.imagen}" alt="${item.titulo}" style="width: 70px; height: 70px; object-fit: contain;">
+                    
+                    <div class="flex-grow-1" style="min-width: 200px;">
+                        <h5 class="mb-1">${item.titulo}</h5>
+                        <p class="mb-0 text-muted small">Precio unitario: $${item.precio.toLocaleString('es-AR')} | Cantidad: <strong>${item.cantidad}</strong></p>
+                    </div>
 
-                <div style="text-align: right; min-width: 130px;">
-                    <p style="font-weight: bold; font-size: 1.1rem; color: var(--color-acento); margin-bottom: 8px;">$${subtotal.toLocaleString('es-AR')}</p>
-                    <button type="button" onclick="eliminarDelCarrito(${item.id})" style="background-color: #e74c3c; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 0.85rem;">
-                        🗑️ Eliminar
-                    </button>
+                    <div class="text-end" style="min-width: 140px;">
+                        <p class="fw-bold fs-5 text-success mb-2">$${subtotal.toLocaleString('es-AR')}</p>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="eliminarDelCarrito(${item.id})">
+                            🗑️ Eliminar
+                        </button>
+                    </div>
                 </div>
             </div>
         `;
@@ -42,30 +53,30 @@ function renderizarCarrito() {
 
     contenedor.innerHTML = `
         ${itemsHTML}
-        <div style="background: var(--color-principal); color: white; padding: 20px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; margin-top: 20px; flex-wrap: wrap; gap: 15px;">
+        <div class="p-4 rounded text-white d-flex justify-content-between align-items-center flex-wrap gap-3 mt-4" style="background-color: var(--color-principal);">
             <div>
-                <span style="font-size: 1rem; color: #bdc3c7;">Total a pagar:</span>
-                <h2 style="color: white; margin: 0;">$${totalGeneral.toLocaleString('es-AR')}</h2>
+                <span class="text-light small">Total a pagar:</span>
+                <h2 class="text-white m-0">$${totalGeneral.toLocaleString('es-AR')}</h2>
             </div>
-            <div style="display: flex; gap: 10px;">
-                <button type="button" onclick="vaciarCarrito()" style="background: transparent; border: 1px solid #bdc3c7; color: white; padding: 10px 16px; border-radius: 6px; cursor: pointer;">Vaciar carrito</button>
-                <button type="button" onclick="finalizarCompra()" style="background: var(--color-acento); border: none; color: white; padding: 10px 24px; border-radius: 6px; font-weight: bold; cursor: pointer;">Finalizar Compra</button>
+            <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-light" onclick="vaciarCarrito()">Vaciar carrito</button>
+                <button type="button" class="btn btn-success fw-bold px-4" onclick="finalizarCompra()">Finalizar Compra</button>
             </div>
         </div>
     `;
 }
 
 function eliminarDelCarrito(productoId) {
-    let carrito = JSON.parse(localStorage.getItem('carritoMillenium')) || [];
+    let carrito = JSON.parse(sessionStorage.getItem('carritoMillenium')) || [];
     carrito = carrito.filter(item => item.id !== productoId);
-    localStorage.setItem('carritoMillenium', JSON.stringify(carrito));
+    sessionStorage.setItem('carritoMillenium', JSON.stringify(carrito));
     
     renderizarCarrito();
     if (typeof actualizarBadgeCarrito === 'function') actualizarBadgeCarrito();
 }
 
 function vaciarCarrito() {
-    localStorage.removeItem('carritoMillenium');
+    sessionStorage.removeItem('carritoMillenium');
     renderizarCarrito();
     if (typeof actualizarBadgeCarrito === 'function') actualizarBadgeCarrito();
 }

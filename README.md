@@ -4,7 +4,7 @@
 * **Alumno:** Agustín Vicario
 * **Repositorio GitHub:** https://github.com/vicarioagustin/tp1-millenium-ecommerce
 * **Sitio Publicado (GitHub Pages):** https://vicarioagustin.github.io/tp1-millenium-ecommerce/
-* **Video Explicativo (Recorrido y Reflexión):** https://drive.google.com/file/d/1X0E9qUugkF_dcz6Xcmb7McR9-pdj6vFs/view?usp=drive_link
+* **Video Explicativo (Recorrido y Reflexión):** 
 
 ---
 
@@ -63,5 +63,5 @@ Respecto a las entregas parciales anteriores, se incorporaron las siguientes mej
    * El botón del carrito en la barra de navegación calcula y actualiza al instante la sumatoria total de unidades agregadas, brindando retroalimentación visual inmediata desde cualquier página del sitio.
 3. **Gestión Completa del Carrito de Compras:**
    * Se incorporó una vista dedicada (`carrito.html`) donde el usuario puede visualizar las miniaturas de sus productos, cantidades, subtotales, total a pagar, eliminar productos específicos o confirmar la compra.
-4. **Resolución Inteligente de Rutas Relativas:**
-   * Los scripts `navbar.js` y `productos.js` detectan automáticamente mediante `window.location.pathname` si el usuario se encuentra en la raíz (`index.html`) o dentro del subdirectorio `pages/`, ajustando los prefijos de enlaces e imágenes para evitar errores de carga en producción.
+4. **Resolución Dinámica de Rutas Relativas:**
+   * Los módulos `navbar.js`, `footer.js` y `productos.js` evalúan automáticamente `window.location.pathname` para detectar si la vista actual se encuentra en la raíz (`index.html`) o dentro de `/pages/`, ajustando los prefijos (`./` o `../`) de enlaces, imágenes y del archivo `data/productos.json` para garantizar su correcta carga en GitHub Pages.
