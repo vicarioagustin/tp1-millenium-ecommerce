@@ -1,3 +1,7 @@
+// ============================================================================
+// SIMULACIÓN DE LOGIN Y REGISTRO CON SESSIONSTORAGE
+// Guarda los datos del usuario logueado y redirige al Home
+// ============================================================================
 document.addEventListener('DOMContentLoaded', () => {
     const form = document.querySelector('form');
     const ruta = window.location.pathname;
@@ -28,7 +32,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
-
+// ============================================================================
+// LOGOUT: LIMPIA SESIÓN Y CARRITO ACTIVO Y REDIRIGE AL LOGIN
+// ============================================================================
 function logout() {
     sessionStorage.removeItem('usuarioMillenium');
     sessionStorage.removeItem('carritoMillenium');

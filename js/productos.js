@@ -1,5 +1,7 @@
 let catalogoGlobal = [];
-
+// ============================================================================
+// CONSUMO DE DATOS VÍA FETCH (JSON LOCAL) + ESTADOS DE CARGA/ERROR
+// ============================================================================
 async function cargarProductosDesdeJSON() {
     const enPages = window.location.pathname.includes('/pages/');
     const rutaJSON = enPages ? '../data/productos.json' : './data/productos.json';
@@ -42,7 +44,9 @@ async function cargarProductosDesdeJSON() {
         }
     }
 }
-
+// ============================================================================
+// FILTRADO POR CATEGORÍA (5 RUBROS) Y RENDERIZADO EN GRID
+// ============================================================================
 function filtrarYRenderizar() {
     const ruta = window.location.pathname;
     let productosAMostrar = [];
@@ -104,7 +108,10 @@ function cambiarCantidad(productoId, cambio) {
 
     spanCantidad.innerText = cantidadActual;
 }
-
+// ============================================================================
+// CONTROL DE ACCESO AL CARRITO (SOLO USUARIOS LOGUEADOS)
+// Persistencia del carrito en sessionStorage (solo dura mientras la sesión está activa)
+// ============================================================================
 function agregarAlCarrito(productoId) {
     // 1. Verificar si hay un usuario logueado en sessionStorage
     const usuarioGuardado = JSON.parse(sessionStorage.getItem('usuarioMillenium'));

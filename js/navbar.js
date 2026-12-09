@@ -19,7 +19,9 @@ function actualizarBadgeCarrito() {
         badge.innerText = obtenerCantidadCarrito();
     }
 }
-
+// ============================================================================
+// NAVBAR DINÁMICO + BADGE DE CARRITO + BOTÓN LOGIN/LOGOUT SEGÚN SESIÓN
+// ============================================================================
 function cargarNavbar() {
     const headerElement = document.querySelector('header');
     if (!headerElement) return;

@@ -1,3 +1,7 @@
+// ============================================================================
+// PREFERENCIAS DE USUARIO PERSISTENTES EN LOCALSTORAGE
+// Mantiene el modo claro/oscuro incluso al cerrar y reabrir el navegador
+// ============================================================================
 function aplicarTemaGuardado() {
     const temaGuardado = localStorage.getItem('temaMillenium') || 'claro';
     if (temaGuardado === 'oscuro') {
